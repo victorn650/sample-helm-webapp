@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.appName }}
+  namespace: default
+  labels:
+    app: {{ .Values.appName }}
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    name: flask
+    targetPort: 80
+  selector:
+    app: {{ .Values.appName }}
+    tier: frontend
+  type: LoadBalancer
