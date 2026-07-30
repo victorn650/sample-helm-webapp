@@ -10,7 +10,8 @@ spec:
   - port: 80
     protocol: TCP
     name: flask
+    targetPort: 80
   selector:
     app: mywebapp
     tier: frontend
-  type: NodePort
+  type: LoadBalancer
